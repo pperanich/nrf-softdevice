@@ -94,7 +94,7 @@ impl<const N: usize> GattValue for Vec<u8, N> {
     const MAX_SIZE: usize = N;
 
     fn from_gatt(data: &[u8]) -> Self {
-        unwrap!(Self::from_slice(data))
+        Self::from_slice(data).unwrap()
     }
 
     fn to_gatt(&self) -> &[u8] {
